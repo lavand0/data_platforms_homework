@@ -1,0 +1,14 @@
+20:14:23.346 | INFO    | Flow run 'agate-oryx' - Beginning flow run 'agate-oryx' for flow 'hw5-sales-on-yarn'
+20:14:25.931 | INFO    | Task run 'check-hdfs-input-768' - Готов входной CSV: hdfs://team-17-nn:9000/data/raw/sales/sales.csv
+20:14:25.934 | INFO    | Task run 'check-hdfs-input-768' - Finished in state Completed()
+20:15:01.121 | INFO    | Task run 'run-spark-etl-8b5' - ==> Spark 3.5.9: master=yarn, application=application_1794162739175_0009
+20:15:01.122 | INFO    | Task run 'run-spark-etl-8b5' - ==> HDFS: hdfs://team-17-nn:9000, metastore: thrift://team-17-en:9083
+20:15:08.861 | INFO    | Task run 'run-spark-etl-8b5' - ==> Прочитано строк из hdfs://team-17-nn:9000/data/raw/sales/sales.csv: 6000
+20:15:10.400 | INFO    | Task run 'run-spark-etl-8b5' - ==> Корректных строк после приведения типов: 6000
+20:15:21.954 | INFO    | Task run 'run-spark-etl-8b5' - ==> Таблица homework.sales_monthly_prefect: 480 строк, партиций: 12
+20:15:24.069 | INFO    | Task run 'run-spark-etl-8b5' - Finished in state Completed()
+20:15:25.934 | INFO    | Task run 'check-yarn-application-85f' - YARN: application_1794162739175_0009 SUCCEEDED
+20:15:25.937 | INFO    | Task run 'check-yarn-application-85f' - Finished in state Completed()
+20:15:30.966 | INFO    | Task run 'verify-hive-table-fce' - Hive homework.sales_monthly_prefect: 480 строк, 12 партиций, 6000 заказов, выручка 3703770.06
+20:15:30.971 | INFO    | Task run 'verify-hive-table-fce' - Finished in state Completed()
+20:15:31.034 | INFO    | Flow run 'agate-oryx' - Finished in state Completed()
