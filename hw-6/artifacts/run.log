@@ -1,0 +1,110 @@
+Учётная запись и база: team17/idp
+Исходный CSV: 7063247 байт, 100000 строк, выручка 300438042 центов
+Уникальных значений pickup_at: 63586
+=== 1. Внешняя таблица gpfdist ===
+psql:sql/load.sql:14: NOTICE:  HEADER means that each one of the data files has a header row
+CREATE EXTERNAL TABLE
+psql:sql/load.sql:20: NOTICE:  HEADER means that each one of the data files has a header row
+Строк во внешней таблице: 100000. Выручка в центах: 300438042
+=== 2. Загрузка распределённой таблицы ===
+CREATE TABLE
+psql:sql/load.sql:42: NOTICE:  HEADER means that each one of the data files has a header row
+INSERT 0 100000
+Строк во внутренней таблице: 100000. Выручка в центах: 300438042
+=== 3. Распределение по сегментам ===
+ segment | rows  |  pct
+---------+-------+--------
+       0 | 50357 | 50.357
+       1 | 49643 | 49.643
+(2 rows)
+
+Перекос max/min: 1.0144
+=== 4а. Поездки, выручка и средний чек по дням ===
+ pickup_day | trips | revenue_usd | avg_fare_usd
+------------+-------+-------------+--------------
+ 2002-12-31 |     2 |        0.00 |         0.00
+ 2009-01-01 |     1 |        9.40 |         9.40
+ 2023-12-31 |    10 |      224.62 |        22.46
+ 2024-01-01 | 70495 |  2142721.65 |        30.40
+ 2024-01-02 | 29491 |   861406.75 |        29.21
+ 2024-01-03 |     1 |       18.00 |        18.00
+(6 rows)
+
+=== 4б. Топ-10 зон посадки по числу поездок в январе 2024 ===
+ location_id |  borough  |             zone             | trips | revenue_usd
+-------------+-----------+------------------------------+-------+-------------
+         132 | Queens    | JFK Airport                  |  8035 |   620416.07
+         186 | Manhattan | Penn Station/Madison Sq West |  4302 |   102142.93
+         161 | Manhattan | Midtown Center               |  4072 |   103189.37
+         138 | Queens    | LaGuardia Airport            |  3878 |   238060.16
+         237 | Manhattan | Upper East Side South        |  3360 |    63214.83
+         162 | Manhattan | Midtown East                 |  3345 |    79597.89
+          48 | Manhattan | Clinton East                 |  3104 |    79110.28
+         236 | Manhattan | Upper East Side North        |  3092 |    61025.26
+         230 | Manhattan | Times Sq/Theatre District    |  3057 |    99239.31
+         170 | Manhattan | Murray Hill                  |  2943 |    69148.65
+(10 rows)
+
+Поездок с совпадением в справочнике: 100000. Без совпадения: 0
+=== 5. Дневная витрина (CTAS) ===
+SELECT 6
+ pickup_day | trips | revenue_usd | avg_distance
+------------+-------+-------------+--------------
+ 2002-12-31 |     2 |        0.00 |        0.630
+ 2009-01-01 |     1 |        9.40 |        0.460
+ 2023-12-31 |    10 |      224.62 |        2.601
+ 2024-01-01 | 70495 |  2142721.65 |        4.227
+ 2024-01-02 | 29491 |   861406.75 |        4.152
+ 2024-01-03 |     1 |       18.00 |        1.410
+(6 rows)
+
+Строк в витрине: 6. Поездок: 100000. Выручка в USD: 3004380.42
+=== 6. Статистика, размер и уборка ===
+ANALYZE
+ANALYZE
+        table_name        |  bytes
+--------------------------+---------
+ team17_asskogoreva_daily |  163840
+ team17_asskogoreva_taxi  | 8552448
+(2 rows)
+
+Общий размер таблиц в байтах: 8716288
+DROP FOREIGN TABLE
+ external_removed
+------------------
+ t
+(1 row)
+
+Временный CSV удалён: /srv/gpfdist/team17/team17_asskogoreva_taxi.9YpJ52ft.csv
+HW6_SUCCESS
+
+=== Проверка после фиксации транзакции ===
+ external_removed
+------------------
+ t
+(1 row)
+
+Временных CSV с префиксом загрузки нет.
+
+=== Чтение сохранённых данных в новой сессии ===
+ stored_trips | revenue_cents
+--------------+---------------
+       100000 |     300438042
+(1 row)
+
+ segment | stored_rows
+---------+-------------
+       0 |       50357
+       1 |       49643
+(2 rows)
+
+ daily_rows | trips  | revenue_usd
+------------+--------+-------------
+          6 | 100000 |  3004380.42
+(1 row)
+
+ external_removed
+------------------
+ t
+(1 row)
+
