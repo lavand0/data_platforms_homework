@@ -1,0 +1,118 @@
+CSV: 7063247 bytes, 100000 rows, 300438042 cents, 63586 unique pickup_at
+BEGIN
+ current_user | current_database | current_schema
+--------------+------------------+----------------
+ team17       | idp              | team17
+(1 row)
+
+=== Исходная таблица и дневная витрина ===
+ stored_trips | unique_pickups | unique_zones | revenue_usd
+--------------+----------------+--------------+-------------
+       100000 |          63586 |          226 |  3004380.42
+(1 row)
+
+ daily_rows | trips  | revenue_usd
+------------+--------+-------------
+          6 | 100000 |  3004380.42
+(1 row)
+
+ matched_trips | unmatched_trips
+---------------+-----------------
+        100000 |               0
+(1 row)
+
+=== Фактический ключ распределения ===
+        table_name        | distribution_key
+--------------------------+------------------
+ team17_asskogoreva_daily | pickup_day
+ team17_asskogoreva_taxi  | pickup_at
+(2 rows)
+
+=== Распределение поездок по сегментам ===
+ segment | rows  |  pct   |  skew
+---------+-------+--------+--------
+       0 | 50357 | 50.357 | 1.0144
+       1 | 49643 | 49.643 | 1.0144
+(2 rows)
+
+=== Размер таблиц на диске (байт) ===
+        table_name        |  bytes
+--------------------------+---------
+ team17_asskogoreva_daily |  163840
+ team17_asskogoreva_taxi  | 8552448
+ TOTAL                    | 8716288
+(3 rows)
+
+=== KPI дашборда за январь 2024 ===
+ trips | revenue_usd | avg_fare_usd
+-------+-------------+--------------
+ 99987 |  3004146.40 |        30.05
+(1 row)
+
+=== Поездки по дням ===
+ pickup_date | trips
+-------------+-------
+ 2024-01-01  | 70495
+ 2024-01-02  | 29491
+ 2024-01-03  |     1
+(3 rows)
+
+=== Поездки по часам ===
+ pickup_hour | trips
+-------------+-------
+           0 |  6461
+           1 |  6160
+           2 |  5724
+           3 |  4162
+           4 |  2374
+           5 |  1666
+           6 |  2220
+           7 |  3609
+           8 |  4422
+           9 |  5158
+          10 |  6103
+          11 |  7006
+          12 |  7708
+          13 |  6327
+          14 |  3827
+          15 |  3970
+          16 |  4149
+          17 |  3663
+          18 |  3481
+          19 |  3180
+          20 |  2742
+          21 |  2315
+          22 |  2103
+          23 |  1457
+(24 rows)
+
+=== Поездки по районам ===
+    borough    | trips
+---------------+-------
+ Manhattan     | 84705
+ Queens        | 13463
+ Brooklyn      |  1087
+ Unknown       |   508
+ Bronx         |   191
+ EWR           |    29
+ Staten Island |     4
+(7 rows)
+
+=== Топ-10 зон посадки ===
+            pickup_zone             | trips
+------------------------------------+-------
+ JFK Airport [132]                  |  8035
+ Penn Station/Madison Sq West [186] |  4302
+ Midtown Center [161]               |  4072
+ LaGuardia Airport [138]            |  3878
+ Upper East Side South [237]        |  3360
+ Midtown East [162]                 |  3345
+ Clinton East [48]                  |  3104
+ Upper East Side North [236]        |  3092
+ Times Sq/Theatre District [230]    |  3057
+ Murray Hill [170]                  |  2943
+(10 rows)
+
+=== Сверка CSV, таблиц, справочника и датасета ===
+COMMIT
+HW7_DATA_OK
